@@ -18,19 +18,42 @@ O objetivo é consolidar os principais conceitos de SQL por meio de exercícios 
 
 ### Conteúdo atual
 
-- Fundamentos do comando `SELECT`;
-- Seleção de todas as colunas de uma tabela;
-- Seleção de colunas específicas;
-- Exibição de valores literais;
+- `SELECT`: valores literais e seleção de todas ou de algumas colunas;
+- `FROM`: definição da tabela de origem e uso de comentários e `LIMIT`;
+- Colunas derivadas: aliases, operações matemáticas e manipulação de datas;
+- `WHERE`: filtros, operadores de comparação, `LIKE` e `IN`;
+- Exercícios práticos de filtragem;
 - Consultas em uma base de dados SQLite.
+
+### Tópicos
+
+| Tópico | Consultas | Anotações |
+| --- | --- | --- |
+| `SELECT` | [`select/01_select.sql`](select/01_select.sql) | [`select/README.MD`](select/README.MD) |
+| `FROM` | [`from/01_from.sql`](from/01_from.sql) | [`from/README.md`](from/README.md) |
+| Colunas derivadas | [`columns/01_select_col.sql`](columns/01_select_col.sql) | [`columns/README.md`](columns/README.md) |
+| `WHERE` | [`where/01_where.sql`](where/01_where.sql) | [`where/README.md`](where/README.md) |
+| Exercícios de `WHERE` | [`exercises/WHERE/ex_where.sql`](exercises/WHERE/ex_where.sql) | — |
 
 ### Estrutura do repositório
 
 ```text
-SQL/
+sql-data-journey/
+├── columns/
+│   ├── 01_select_col.sql   # Colunas derivadas e funções de data
+│   └── README.md           # Anotações sobre novas colunas
+├── exercises/
+│   └── WHERE/
+│       └── ex_where.sql    # Exercícios práticos com WHERE
+├── from/
+│   ├── 01_from.sql         # Exemplos com FROM e LIMIT
+│   └── README.md           # Anotações sobre FROM
 ├── select/
 │   ├── 01_select.sql       # Exercícios com SELECT
 │   └── README.MD           # Anotações sobre SELECT
+├── where/
+│   ├── 01_where.sql        # Exemplos de filtragem
+│   └── README.md           # Anotações sobre WHERE
 ├── clientes.csv            # Dados dos clientes
 ├── produtos.csv            # Catálogo de produtos
 ├── transacoes.csv          # Histórico de transações
@@ -47,7 +70,7 @@ Os arquivos CSV usam ponto e vírgula (`;`) como delimitador.
 
    ```bash
    git clone https://github.com/beatrizdaddea/sql-data-journey.git
-   cd SQL
+   cd sql-data-journey
    ```
 
 2. Abra o arquivo `database.db` em uma ferramenta compatível com SQLite.
@@ -88,19 +111,42 @@ The goal is to reinforce key SQL concepts through hands-on exercises. The materi
 
 ### Current content
 
-- `SELECT` statement fundamentals;
-- Selecting all columns from a table;
-- Selecting specific columns;
-- Displaying literal values;
-- Querying a SQLite database.
+- `SELECT`: literal values and selection of all or specific columns;
+- `FROM`: source table definition, comments, and `LIMIT`;
+- Derived columns: aliases, mathematical operations, and date manipulation;
+- `WHERE`: filters, comparison operators, `LIKE`, and `IN`;
+- Hands-on filtering exercises;
+- Queries against a SQLite database.
+
+### Topics
+
+| Topic | Queries | Notes |
+| --- | --- | --- |
+| `SELECT` | [`select/01_select.sql`](select/01_select.sql) | [`select/README.MD`](select/README.MD) |
+| `FROM` | [`from/01_from.sql`](from/01_from.sql) | [`from/README.md`](from/README.md) |
+| Derived columns | [`columns/01_select_col.sql`](columns/01_select_col.sql) | [`columns/README.md`](columns/README.md) |
+| `WHERE` | [`where/01_where.sql`](where/01_where.sql) | [`where/README.md`](where/README.md) |
+| `WHERE` exercises | [`exercises/WHERE/ex_where.sql`](exercises/WHERE/ex_where.sql) | — |
 
 ### Repository structure
 
 ```text
-SQL/
+sql-data-journey/
+├── columns/
+│   ├── 01_select_col.sql   # Derived columns and date functions
+│   └── README.md           # Notes about derived columns
+├── exercises/
+│   └── WHERE/
+│       └── ex_where.sql    # Hands-on WHERE exercises
+├── from/
+│   ├── 01_from.sql         # FROM and LIMIT examples
+│   └── README.md           # Notes about FROM
 ├── select/
 │   ├── 01_select.sql       # SELECT exercises
 │   └── README.MD           # Notes about SELECT
+├── where/
+│   ├── 01_where.sql        # Filtering examples
+│   └── README.md           # Notes about WHERE
 ├── clientes.csv            # Customer data
 ├── produtos.csv            # Product catalog
 ├── transacoes.csv          # Transaction history
@@ -117,7 +163,7 @@ The CSV files use a semicolon (`;`) as their delimiter.
 
    ```bash
    git clone https://github.com/beatrizdaddea/sql-data-journey.git
-   cd SQL
+   cd sql-data-journey
    ```
 
 2. Open `database.db` with a SQLite-compatible tool.
