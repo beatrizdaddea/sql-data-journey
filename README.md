@@ -2,9 +2,9 @@
 
 [Português](#português) · [English](#english)
 
-Repositório criado para registrar meus estudos, anotações e exercícios de SQL com base no curso gratuito do **Teo Me Why**.
+Repositório de anotações, exemplos e exercícios práticos para o estudo de SQL com SQLite.
 
-Repository created to document my SQL studies, notes, and exercises based on the free course by **Teo Me Why**.
+Repository of notes, examples, and hands-on exercises for learning SQL with SQLite.
 
 ---
 
@@ -12,92 +12,146 @@ Repository created to document my SQL studies, notes, and exercises based on the
 
 ### Sobre o projeto
 
-Este repositório acompanha a playlist [Curso de SQL — Teo Me Why](https://youtube.com/playlist?list=PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j&si=g4iCOUzyMjr9SOB_). O conteúdo é organizado por assunto e inclui consultas, anotações e dados para prática.
+Este projeto registra meu aprendizado de SQL por meio de consultas executadas em uma base SQLite local e de exercícios complementares do SQLBolt.
 
-O objetivo é consolidar os principais conceitos de SQL por meio de exercícios práticos. O material será atualizado conforme o avanço no curso.
+Os estudos têm como referências principais:
+
+- A playlist [Curso de SQL — Teo Me Why](https://youtube.com/playlist?list=PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j&si=g4iCOUzyMjr9SOB_)
+- As lições interativas do [SQLBolt](https://sqlbolt.com/)
+
+O conteúdo está organizado por assunto. Cada tópico pode conter um arquivo SQL com exemplos e um README bilíngue com o resumo do conceito.
 
 ### Conteúdo atual
 
-- `SELECT`: valores literais e seleção de todas ou de algumas colunas;
-- `FROM`: definição da tabela de origem e uso de comentários e `LIMIT`;
-- Colunas derivadas: aliases, operações matemáticas e manipulação de datas;
-- `WHERE`: filtros, operadores de comparação, `LIKE` e `IN`;
-- Exercícios práticos de filtragem;
-- Consultas em uma base de dados SQLite.
+- `SELECT` e `FROM`
+- Seleção de colunas e criação de colunas derivadas
+- Alias com `AS`
+- Filtros com `WHERE`
+- Operadores de comparação, `BETWEEN`, `IN`, `LIKE` e `NOT`
+- Ordenação com `ORDER BY`, `ASC` e `DESC`
+- Limitação de resultados com `LIMIT` e paginação com `OFFSET`
+- Remoção de valores repetidos com `DISTINCT`
+- Condições com `CASE WHEN`
+- Contagens com `COUNT` e `COUNT(DISTINCT ...)`
+- Funções de texto e data do SQLite, como `substr()`, `datetime()` e `strftime()`
 
-### Tópicos
+### Tópicos e anotações
 
-| Tópico | Consultas | Anotações |
+| Tópico | Consultas | Resumo bilíngue |
 | --- | --- | --- |
 | `SELECT` | [`select/01_select.sql`](select/01_select.sql) | [`select/README.MD`](select/README.MD) |
-| `FROM` | [`from/01_from.sql`](from/01_from.sql) | [`from/README.md`](from/README.md) |
+| `FROM` e `LIMIT` | [`from/01_from.sql`](from/01_from.sql) | [`from/README.md`](from/README.md) |
 | Colunas derivadas | [`columns/01_select_col.sql`](columns/01_select_col.sql) | [`columns/README.md`](columns/README.md) |
 | `WHERE` | [`where/01_where.sql`](where/01_where.sql) | [`where/README.md`](where/README.md) |
-| Exercícios de `WHERE` | [`exercises/WHERE/ex_where.sql`](exercises/WHERE/ex_where.sql) | — |
+| `ORDER BY` | [`order_by/01_order_by.sql`](order_by/01_order_by.sql) | [`order_by/README.md`](order_by/README.md) |
+| `CASE WHEN` | [`case_when/01_case_when.sql`](case_when/01_case_when.sql) | [`case_when/README.md`](case_when/README.md) |
+| `COUNT` e `COUNT(DISTINCT ...)` | [`count/01_count.sql`](count/01_count.sql) e [`count/02_count_distinct.sql`](count/02_count_distinct.sql) | [`count/README.md`](count/README.md) |
+
+### Exercícios
+
+| Assunto | Arquivo | Origem |
+| --- | --- | --- |
+| Consultas com `SELECT` | [`exercises/SELECT/ex1_select.sql`](exercises/SELECT/ex1_select.sql) | SQLBolt |
+| Restrições com `WHERE` | [`exercises/constraints/ex1_constraints.sql`](exercises/constraints/ex1_constraints.sql) | SQLBolt |
+| `DISTINCT`, `ORDER BY`, `LIMIT` e `OFFSET` | [`exercises/DISTINCT/ex1_distinct.sql`](exercises/DISTINCT/ex1_distinct.sql) | SQLBolt |
+| Filtros na base local | [`exercises/WHERE/ex_where.sql`](exercises/WHERE/ex_where.sql) | Base SQLite |
+| Revisão de filtros e `CASE WHEN` | [`exercises/WHERE/ex2_where.sql`](exercises/WHERE/ex2_where.sql) | Base SQLite |
+
+> Os exercícios do SQLBolt usam a tabela `movies` disponibilizada pela própria plataforma. Essa tabela não faz parte do arquivo local `database.db`.
 
 ### Estrutura do repositório
 
 ```text
 sql-data-journey/
+├── case_when/
+│   ├── 01_case_when.sql
+│   └── README.md
 ├── columns/
-│   ├── 01_select_col.sql   # Colunas derivadas e funções de data
-│   └── README.md           # Anotações sobre novas colunas
+│   ├── 01_select_col.sql
+│   └── README.md
+├── count/
+│   ├── 01_count.sql
+│   ├── 02_count_distinct.sql
+│   └── README.md
 ├── exercises/
+│   ├── constraints/
+│   │   └── ex1_constraints.sql
+│   ├── DISTINCT/
+│   │   └── ex1_distinct.sql
+│   ├── SELECT/
+│   │   └── ex1_select.sql
 │   └── WHERE/
-│       └── ex_where.sql    # Exercícios práticos com WHERE
+│       ├── ex_where.sql
+│       └── ex2_where.sql
 ├── from/
-│   ├── 01_from.sql         # Exemplos com FROM e LIMIT
-│   └── README.md           # Anotações sobre FROM
+│   ├── 01_from.sql
+│   └── README.md
+├── order_by/
+│   ├── 01_order_by.sql
+│   └── README.md
 ├── select/
-│   ├── 01_select.sql       # Exercícios com SELECT
-│   └── README.MD           # Anotações sobre SELECT
+│   ├── 01_select.sql
+│   └── README.MD
 ├── where/
-│   ├── 01_where.sql        # Exemplos de filtragem
-│   └── README.md           # Anotações sobre WHERE
-├── clientes.csv            # Dados dos clientes
-├── produtos.csv            # Catálogo de produtos
-├── transacoes.csv          # Histórico de transações
-├── transacao_produto.csv   # Relação entre transações e produtos
-├── database.db             # Base de dados SQLite utilizada nos exercícios
+│   ├── 01_where.sql
+│   └── README.md
+├── clientes.csv
+├── produtos.csv
+├── transacoes.csv
+├── transacao_produto.csv
+├── database.db
 └── README.md
 ```
+
+### Base de dados
+
+O arquivo `database.db` é uma base SQLite utilizada nos exemplos locais. O repositório também contém os dados em CSV:
+
+- `clientes.csv`: informações e pontuação dos clientes
+- `produtos.csv`: catálogo e categorias dos produtos
+- `transacoes.csv`: histórico de transações e pontos
+- `transacao_produto.csv`: relação entre transações e produtos
 
 Os arquivos CSV usam ponto e vírgula (`;`) como delimitador.
 
 ### Como usar
 
-1. Clone este repositório:
+1. Clone o repositório:
 
    ```bash
    git clone https://github.com/beatrizdaddea/sql-data-journey.git
    cd sql-data-journey
    ```
 
-2. Abra o arquivo `database.db` em uma ferramenta compatível com SQLite.
+2. Abra `database.db` em uma ferramenta compatível com SQLite.
 
-3. Abra um dos arquivos `.sql`, como `select/01_select.sql`.
+3. Escolha um arquivo `.sql` e execute suas consultas.
 
-4. Execute as consultas na base de dados e altere-as para praticar.
+4. Consulte o README da pasta para revisar o conceito em português e inglês.
 
-Se você tiver o cliente SQLite instalado, também poderá usar o terminal:
+Com o cliente SQLite instalado, também é possível executar um arquivo pelo terminal:
 
 ```bash
 sqlite3 database.db
-.read select/01_select.sql
+.read order_by/01_order_by.sql
 ```
 
 ### Tecnologias e ferramentas
 
-- SQL;
-- SQLite;
-- CSV;
-- Um editor de código ou cliente de banco de dados de sua preferência.
+- SQL
+- SQLite
+- CSV
+- SQLBolt
+- Editor de código ou cliente de banco de dados
 
-### Referência
+### Referências
 
-- [Playlist do curso de SQL — Teo Me Why](https://youtube.com/playlist?list=PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j&si=g4iCOUzyMjr9SOB_)
+- [Curso de SQL — Teo Me Why](https://youtube.com/playlist?list=PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j&si=g4iCOUzyMjr9SOB_)
+- [SQLBolt — Introdução às consultas SELECT](https://sqlbolt.com/lesson/select_queries_introduction)
+- [SQLBolt — Consultas com restrições](https://sqlbolt.com/lesson/select_queries_with_constraints)
+- [SQLBolt — Filtragem e ordenação de resultados](https://sqlbolt.com/lesson/filtering_sorting_query_results)
 
-> Este é um repositório pessoal de estudos, sem vínculo oficial com o autor do curso.
+> Este é um repositório pessoal de estudos e não possui vínculo oficial com o autor do curso ou com o SQLBolt.
 
 ---
 
@@ -105,89 +159,143 @@ sqlite3 database.db
 
 ### About the project
 
-This repository follows the [SQL Course — Teo Me Why](https://youtube.com/playlist?list=PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j&si=g4iCOUzyMjr9SOB_) playlist. Its content is organized by topic and includes queries, notes, and practice data.
+This project documents my SQL learning through queries executed against a local SQLite database and additional exercises from SQLBolt.
 
-The goal is to reinforce key SQL concepts through hands-on exercises. The material will be updated as I progress through the course.
+The main learning resources are:
+
+- The [SQL Course — Teo Me Why](https://youtube.com/playlist?list=PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j&si=g4iCOUzyMjr9SOB_) playlist
+- The interactive lessons from [SQLBolt](https://sqlbolt.com/)
+
+The content is organized by subject. Each topic may contain an SQL file with examples and a bilingual README summarizing the concept.
 
 ### Current content
 
-- `SELECT`: literal values and selection of all or specific columns;
-- `FROM`: source table definition, comments, and `LIMIT`;
-- Derived columns: aliases, mathematical operations, and date manipulation;
-- `WHERE`: filters, comparison operators, `LIKE`, and `IN`;
-- Hands-on filtering exercises;
-- Queries against a SQLite database.
+- `SELECT` and `FROM`
+- Column selection and derived columns
+- Aliases with `AS`
+- Filtering with `WHERE`
+- Comparison operators, `BETWEEN`, `IN`, `LIKE`, and `NOT`
+- Sorting with `ORDER BY`, `ASC`, and `DESC`
+- Result limiting with `LIMIT` and pagination with `OFFSET`
+- Duplicate removal with `DISTINCT`
+- Conditions with `CASE WHEN`
+- Counting with `COUNT` and `COUNT(DISTINCT ...)`
+- SQLite text and date functions such as `substr()`, `datetime()`, and `strftime()`
 
-### Topics
+### Topics and notes
 
-| Topic | Queries | Notes |
+| Topic | Queries | Bilingual summary |
 | --- | --- | --- |
 | `SELECT` | [`select/01_select.sql`](select/01_select.sql) | [`select/README.MD`](select/README.MD) |
-| `FROM` | [`from/01_from.sql`](from/01_from.sql) | [`from/README.md`](from/README.md) |
+| `FROM` and `LIMIT` | [`from/01_from.sql`](from/01_from.sql) | [`from/README.md`](from/README.md) |
 | Derived columns | [`columns/01_select_col.sql`](columns/01_select_col.sql) | [`columns/README.md`](columns/README.md) |
 | `WHERE` | [`where/01_where.sql`](where/01_where.sql) | [`where/README.md`](where/README.md) |
-| `WHERE` exercises | [`exercises/WHERE/ex_where.sql`](exercises/WHERE/ex_where.sql) | — |
+| `ORDER BY` | [`order_by/01_order_by.sql`](order_by/01_order_by.sql) | [`order_by/README.md`](order_by/README.md) |
+| `CASE WHEN` | [`case_when/01_case_when.sql`](case_when/01_case_when.sql) | [`case_when/README.md`](case_when/README.md) |
+| `COUNT` and `COUNT(DISTINCT ...)` | [`count/01_count.sql`](count/01_count.sql) and [`count/02_count_distinct.sql`](count/02_count_distinct.sql) | [`count/README.md`](count/README.md) |
+
+### Exercises
+
+| Subject | File | Source |
+| --- | --- | --- |
+| `SELECT` queries | [`exercises/SELECT/ex1_select.sql`](exercises/SELECT/ex1_select.sql) | SQLBolt |
+| Constraints with `WHERE` | [`exercises/constraints/ex1_constraints.sql`](exercises/constraints/ex1_constraints.sql) | SQLBolt |
+| `DISTINCT`, `ORDER BY`, `LIMIT`, and `OFFSET` | [`exercises/DISTINCT/ex1_distinct.sql`](exercises/DISTINCT/ex1_distinct.sql) | SQLBolt |
+| Local database filters | [`exercises/WHERE/ex_where.sql`](exercises/WHERE/ex_where.sql) | SQLite database |
+| Filtering and `CASE WHEN` review | [`exercises/WHERE/ex2_where.sql`](exercises/WHERE/ex2_where.sql) | SQLite database |
+
+> The SQLBolt exercises use the `movies` table provided by the platform. This table is not included in the local `database.db` file.
 
 ### Repository structure
 
 ```text
 sql-data-journey/
+├── case_when/
+│   ├── 01_case_when.sql
+│   └── README.md
 ├── columns/
-│   ├── 01_select_col.sql   # Derived columns and date functions
-│   └── README.md           # Notes about derived columns
+│   ├── 01_select_col.sql
+│   └── README.md
+├── count/
+│   ├── 01_count.sql
+│   ├── 02_count_distinct.sql
+│   └── README.md
 ├── exercises/
+│   ├── constraints/
+│   │   └── ex1_constraints.sql
+│   ├── DISTINCT/
+│   │   └── ex1_distinct.sql
+│   ├── SELECT/
+│   │   └── ex1_select.sql
 │   └── WHERE/
-│       └── ex_where.sql    # Hands-on WHERE exercises
+│       ├── ex_where.sql
+│       └── ex2_where.sql
 ├── from/
-│   ├── 01_from.sql         # FROM and LIMIT examples
-│   └── README.md           # Notes about FROM
+│   ├── 01_from.sql
+│   └── README.md
+├── order_by/
+│   ├── 01_order_by.sql
+│   └── README.md
 ├── select/
-│   ├── 01_select.sql       # SELECT exercises
-│   └── README.MD           # Notes about SELECT
+│   ├── 01_select.sql
+│   └── README.MD
 ├── where/
-│   ├── 01_where.sql        # Filtering examples
-│   └── README.md           # Notes about WHERE
-├── clientes.csv            # Customer data
-├── produtos.csv            # Product catalog
-├── transacoes.csv          # Transaction history
-├── transacao_produto.csv   # Relationship between transactions and products
-├── database.db             # SQLite database used in the exercises
+│   ├── 01_where.sql
+│   └── README.md
+├── clientes.csv
+├── produtos.csv
+├── transacoes.csv
+├── transacao_produto.csv
+├── database.db
 └── README.md
 ```
+
+### Database
+
+The `database.db` file is an SQLite database used by the local examples. The repository also provides its data as CSV files:
+
+- `clientes.csv`: customer information and points
+- `produtos.csv`: product catalog and categories
+- `transacoes.csv`: transaction and points history
+- `transacao_produto.csv`: relationship between transactions and products
 
 The CSV files use a semicolon (`;`) as their delimiter.
 
 ### How to use
 
-1. Clone this repository:
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/beatrizdaddea/sql-data-journey.git
    cd sql-data-journey
    ```
 
-2. Open `database.db` with a SQLite-compatible tool.
+2. Open `database.db` with an SQLite-compatible tool.
 
-3. Open one of the `.sql` files, such as `select/01_select.sql`.
+3. Choose an `.sql` file and run its queries.
 
-4. Run the queries against the database and modify them for further practice.
+4. Read the README in the corresponding folder to review the concept in Portuguese and English.
 
-If the SQLite client is installed, you can also use the terminal:
+With the SQLite client installed, you can also run a file from the terminal:
 
 ```bash
 sqlite3 database.db
-.read select/01_select.sql
+.read order_by/01_order_by.sql
 ```
 
 ### Technologies and tools
 
-- SQL;
-- SQLite;
-- CSV;
-- Any code editor or database client of your choice.
+- SQL
+- SQLite
+- CSV
+- SQLBolt
+- Code editor or database client
 
-### Reference
+### References
 
-- [SQL course playlist — Teo Me Why](https://youtube.com/playlist?list=PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j&si=g4iCOUzyMjr9SOB_)
+- [SQL Course — Teo Me Why](https://youtube.com/playlist?list=PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j&si=g4iCOUzyMjr9SOB_)
+- [SQLBolt — Introduction to SELECT queries](https://sqlbolt.com/lesson/select_queries_introduction)
+- [SQLBolt — Queries with constraints](https://sqlbolt.com/lesson/select_queries_with_constraints)
+- [SQLBolt — Filtering and sorting query results](https://sqlbolt.com/lesson/filtering_sorting_query_results)
 
-> This is a personal study repository and is not officially affiliated with the course creator.
+> This is a personal study repository and is not officially affiliated with the course creator or SQLBolt.
